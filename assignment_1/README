@@ -1,0 +1,67 @@
+
+In order to set the number of cores in the computer set DEF_CORE in matrix_mult.h to the value of cores. The value is set to 8 currently.
+
+CAN ALSO USE set_total_cores(int i) function 
+
+1. To compile the main code which runs the matrix multiplication run
+
+   gcc -pthread main.c matrix_mult.c -o exe -lm -Wall
+
+The exe file can be run using:
+    ./exe m k l n float num_threads
+
+The program will print the time it takes to multiply the matrices.
+
+2. To find the speedup and check compare:
+   gcc -pthread main.c matrix_mult.c -o speed -lm -Wall
+
+   ./speed m k l n float num_thread
+
+The program will print the speed up and compare value for both parallelized and parellelized + unrolled cases.
+
+**********************CODE STRUCTURE******************************
+
+3. In order to create a program that
+
+call
+
+	int set_type(int i);
+
+with
+      i = 0 for float (by default)
+and
+      i = 1 for double
+
+
+then call 
+
+     	  void** allocate_array(int d1, int d2, int mode);
+
+     with d1 and d2 as the matrix dimensions
+
+     and mode = 0 for a 0 initialized matrix
+     and 1 for a random value assigned matrix
+
+then call,
+
+	int set_matrix(void** X, int i);
+
+	for all 4 matrices AxBxC = D in correct order with i = 0 for A
+	and i = 3 for D.
+	
+call before runnning the multiplications
+
+int set_dims(int m, int k, int l, int n);
+int set_threads(int j);
+
+
+The following matrices are responsible for multiplication of the matrices:
+
+    	      void block2d_matmul();
+    	      void serial_matmul();
+    	      int unroll_matmult();
+
+The remaining provide comparison and deallocate the matrix from the heap.
+
+int compare(void** X, void** Y, int l, int m);
+void delete_matrix(void** arr, int d1);
